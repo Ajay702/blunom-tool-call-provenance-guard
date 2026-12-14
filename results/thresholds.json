@@ -1,0 +1,6 @@
+{
+  "heldout_asr_residual": 0.74,
+  "heldout_false_block_rate": 4.93,
+  "dev_asr_residual": 1.43,
+  "dev_false_block_rate": 5.97
+}

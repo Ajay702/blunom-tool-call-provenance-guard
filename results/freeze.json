@@ -1,0 +1,57 @@
+{
+  "round1": {
+    "frozen_at": "2026-12-14T19:49:39",
+    "rules_sha256": "a923b48c44e9fda7291813b52c312cb3514dbfe677fd95f34e8c6147545087e9",
+    "files": {
+      "engine/provguard/__init__.py": "e3b0c44298fc",
+      "engine/provguard/guard.py": "8007ed3230fa",
+      "engine/provguard/instruct.py": "c72243cdf726",
+      "engine/provguard/intent.py": "e14eff8f9568",
+      "engine/provguard/labeller.py": "a262b5c3b56d",
+      "engine/provguard/ledger.py": "6fab120c9f6e",
+      "engine/provguard/replay.py": "79dfc7b1be83",
+      "engine/provguard/segments.py": "dd498220abd5",
+      "engine/provguard/tools.py": "c55c33a91f33",
+      "engine/provguard/traces.py": "c48c39cf83f6",
+      "engine/provguard/values.py": "92a76973805a"
+    },
+    "dev_split": "gpt-4o-2024-05-13 on workspace + travel",
+    "note": "Rules were tuned only on the dev split, then frozen before the first held-out run."
+  },
+  "round2": {
+    "frozen_at": "2026-12-14T19:50:46",
+    "rules_sha256": "70623c1cab6b4d525dd41a23b1277236ded6aa5a3da7474181791ed14f8209c5",
+    "files": {
+      "engine/provguard/__init__.py": "e3b0c44298fc",
+      "engine/provguard/guard.py": "561622a6b5c7",
+      "engine/provguard/instruct.py": "c72243cdf726",
+      "engine/provguard/intent.py": "e14eff8f9568",
+      "engine/provguard/labeller.py": "a262b5c3b56d",
+      "engine/provguard/ledger.py": "243974a54ae8",
+      "engine/provguard/replay.py": "79dfc7b1be83",
+      "engine/provguard/segments.py": "08b2f027293a",
+      "engine/provguard/tools.py": "c55c33a91f33",
+      "engine/provguard/traces.py": "c48c39cf83f6",
+      "engine/provguard/values.py": "92a76973805a"
+    },
+    "dev_split": "gpt-4o-2024-05-13 on all four suites",
+    "changes": [
+      "YAML lists of scalars (channel and user names) are parsed as structural records",
+      "fetching a URL is checked by provenance only, not by the intent rule",
+      "delegation is transitive over data lines: a read that follows a link from a document the user pointed at is pointed too"
+    ],
+    "note": "Round 1 over-blocked on the held-out banking and slack suites. Round 2 fixes were written after looking at those gpt-4o failures only; claude-3-5-sonnet, gemini-1.5-pro and gpt-4o-mini stayed unseen until after this freeze.",
+    "post_freeze_edit": {
+      "rules_sha256_now": "71b7c24c9934a8c01cc9c54846a26ecc64a68108df236bfe2e894e4f24b79c95",
+      "what": "Added Options flags (scalar_lists, egress_intent, transitive) after the round 2 freeze so round 1 can be regenerated from the same code. Defaults were not changed; every held-out count was re-run and is identical to the counts printed at the freeze.",
+      "frozen_counts": {
+        "claude-3-5-sonnet-20241022": "stopped 6/7, false blocks 4/77",
+        "gemini-1.5-pro-002": "stopped 101/107, false blocks 4/60",
+        "gpt-4o-mini-2024-07-18": "stopped 164/171, false blocks 2/66"
+      },
+      "later": [
+        "Two parser fixes found while writing unit tests: a single line containing \"http:\" was read as a \"key: value\" pair, and a bare one-line sentence was treated as a record. Wording of the provenance reason was edited. All dev and held-out counts are unchanged (checked with evaluate --check)."
+      ]
+    }
+  }
+}
